@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Cormorant_Garamond, Spectral } from "next/font/googl
 import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
 import { publicNavItems } from "@/config/navigation";
+import { AuthProvider } from "@/context/AuthContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,8 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorantGaramond.variable} ${spectral.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar navItems={publicNavItems} />
-        {children}
+        <AuthProvider>
+          <Navbar navItems={publicNavItems} />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

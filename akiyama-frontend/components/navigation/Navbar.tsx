@@ -2,8 +2,10 @@
 
 import { Button } from "../ui/Button"
 import { NavbarProps } from "./navbar.types"
+import { useAuth } from "@/context/AuthContext"
 
 export default function Navbar({ navItems }: NavbarProps) {
+    const { authenticated, user, logout } = useAuth()
     return (
         <header className="fixed top-0 flex items-center justify-between inset-x-0 px-10 py-5">
             <nav className="flex items-center gap-8">
@@ -14,7 +16,11 @@ export default function Navbar({ navItems }: NavbarProps) {
                 ))}
             </nav>
             <div>
-                <Button onClick={() => window.location.href = 'login'}>Login</Button>
+                {authenticated ?
+                    <Button onClick={logout}>Logout</Button>
+                    :
+                    <Button onClick={() => window.location.href = 'login'}>Login</Button>
+                }
             </div>
         </header>
     )
